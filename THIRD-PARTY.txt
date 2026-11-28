@@ -1,0 +1,1 @@
+Park & Rest Anywhere uses SCS Telemetry SDK 1.17 (SCS-SDK-LICENSE.txt) and MinHook 1.3.4 (MINHOOK-LICENSE.txt). Their license notices are included in this distribution. No third-party Rest Anywhere code or assets are included.
