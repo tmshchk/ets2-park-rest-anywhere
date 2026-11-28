@@ -12,7 +12,6 @@ Windows x64, DirectX 11, **ETS2 1.62.3.3**, single-player. The plugin checks the
 
 1. Close ETS2 and download the ZIP from [Releases](https://github.com/tmshchk/ets2-park-rest-anywhere/releases/latest).
 2. Copy `park_rest_anywhere.dll` and `park_rest_anywhere.ini` into `Euro Truck Simulator 2/bin/win_x64/plugins/`. Create the `plugins` folder if needed. This is a DLL plugin, not an `.scs` file for Mod Manager or Workshop.
-3. Remove an older copy of this plugin, including the development `freedom_rest.dll`, before launching the game. Keep your previous INI separately if you want to transfer settings.
 
 ## Resting
 

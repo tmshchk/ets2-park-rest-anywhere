@@ -12,7 +12,6 @@ Windows x64, DirectX 11, **ETS2 1.62.3.3**, одиночная игра. Пла�
 
 1. Закройте ETS2 и скачайте ZIP из [Releases](https://github.com/tmshchk/ets2-park-rest-anywhere/releases/latest).
 2. Скопируйте `park_rest_anywhere.dll` и `park_rest_anywhere.ini` в `Euro Truck Simulator 2/bin/win_x64/plugins/`. При необходимости создайте папку `plugins`. Это DLL-плагин: его не нужно добавлять в менеджер модов или Workshop как `.scs`.
-3. Удалите старую копию плагина, включая тестовую `freedom_rest.dll`, перед запуском игры. Предыдущий INI можно сохранить отдельно, чтобы перенести настройки.
 
 ## Как отдыхать
 
