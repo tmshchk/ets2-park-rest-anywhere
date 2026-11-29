@@ -1,0 +1,19 @@
+# Build output and diagnostics
+/dist/
+/build/
+/cmake-build-*/
+/installed-backup/
+*.o
+*.obj
+*.dll
+*.exe
+*.pdb
+*.log
+*.bmp
+*.dmp
+CMakeCache.txt
+CMakeFiles/
+# Private test fixtures; game files are never distributed
+/fixtures/
+/research/
+/test-backup/

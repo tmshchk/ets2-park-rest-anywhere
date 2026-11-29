@@ -40,3 +40,7 @@ Defaults allow **18 hours of driving** and require **6 hours of rest** for full 
 To uninstall, close the game and remove the DLL and INI. For troubleshooting, include `park_rest_anywhere.log` from the plugin folder and your game version in an issue. Back up your profile before first use.
 
 Third-party notices: [THIRD-PARTY.txt](THIRD-PARTY.txt).
+
+## Build from source
+
+See [BUILDING.md](BUILDING.md) for the toolchain, build commands and optional executable checks.
