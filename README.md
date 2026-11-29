@@ -1,6 +1,6 @@
 # Park & Rest Anywhere
 
-**Euro Truck Simulator 2 · Windows x64 · v1.0.0**
+**Euro Truck Simulator 2 · Windows x64 · v1.1.0**
 
 [English](README.en.md) | [Русский](README.ru.md)
 

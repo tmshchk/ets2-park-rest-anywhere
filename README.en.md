@@ -6,7 +6,7 @@ Searching for designated rest stops gets tiring. Your truck has a sleeper behind
 
 ## Requirements
 
-Windows x64, DirectX 11, **ETS2 1.62.3.3**, single-player. The plugin checks the exact supported executable; other builds are not supported. Keep fatigue simulation enabled. Updates to ETS2 may require a new plugin version.
+Windows x64, DirectX 11, **ETS2 1.62.3.2 / 1.62.3.3**, single-player. The plugin checks the exact supported executables; other builds are not supported. Keep fatigue simulation enabled. Updates to ETS2 may require a new plugin version.
 
 ## Installation
 

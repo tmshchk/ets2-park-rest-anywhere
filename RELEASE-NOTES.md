@@ -1,10 +1,13 @@
-# v1.0.0
+# v1.1.0
 
-First public release of Park & Rest Anywhere for ETS2 1.62.3.3, Windows x64 / DirectX 11, single-player.
+**Added support for ETS2 1.62.3.2.** Support for 1.62.3.3 is retained.
 
-- Rest anywhere after stopping, switching off the engine and applying the parking brake.
-- In-game menu with pause, delivery estimates and 1–24 hours of rest.
-- Russian and English interface, configurable hotkeys and driving/rest hours.
-- Defaults: F9, 18 hours driving, 6 hours rest, 5-second animation.
+Windows x64, DirectX 11, single-player.
 
-The rest mechanism was tested in-game in the preceding development build. The renamed 1.0.0 build passed automated logic and DX11 rendering tests; it has not had a separate in-game test.
+- Automatically selects the correct native build profile.
+- Keeps exact executable checks for pause and rest operations.
+- Hotkeys and driving/rest settings remain configurable through the INI file.
+
+Validation: automated checks passed for both executable builds and both memory layouts. Rest was also confirmed working in-game on 1.62.3.3. The 1.62.3.2 profile has been checked through static analysis and automated tests; in-game feedback is welcome.
+
+**Добавлена поддержка ETS2 1.62.3.2.** Поддержка 1.62.3.3 сохранена.
