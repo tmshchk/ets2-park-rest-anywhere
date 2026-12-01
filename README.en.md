@@ -1,5 +1,7 @@
 # Park & Rest Anywhere
 
+[![Patreon — Support My Work](https://img.shields.io/badge/Patreon_%E2%80%94_Support_My_Work-FF424D?style=flat&logo=patreon&logoColor=white)](https://www.patreon.com/cw/ingword)
+
 **English** | [Русский](README.ru.md)
 
 Searching for designated rest stops gets tiring. Your truck has a sleeper behind the cab — it makes sense to park somewhere safe and get some sleep. This plugin lets you rest anywhere on the ETS2 map.
@@ -44,3 +46,17 @@ Third-party notices: [THIRD-PARTY.txt](THIRD-PARTY.txt).
 ## Build from source
 
 See [BUILDING.md](BUILDING.md) for the toolchain, build commands and optional executable checks.
+
+## ☕ Fuel the Development
+
+My truck runs on diesel, but I run on coffee.
+
+All my mods and plugins are free and always will be. If you enjoy my work, consider buying me a virtual coffee on Patreon.
+
+- $1 — A Little Thank You
+- $5 — Buy Me a Coffee
+- $10 — Coffee & Cookies
+
+[Support me on Patreon](https://www.patreon.com/cw/ingword)
+
+No paywalls. Just coffee, code, and trucks. 🚛
