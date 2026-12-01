@@ -17,3 +17,6 @@ No paywalls. Just coffee, code, and trucks. 🚛
 ```
 
 - Support-only documentation updates must not change plugin functionality, version, license or existing release assets, or create a new release.
+
+- Keep the main README bilingual with English and Russian in-page anchors, concise usage/settings instructions, and localized images under docs/images. README.en.md and README.ru.md link to the corresponding main-page sections.
+- The distributed INI uses 16 hours driving and 8 hours rest. Preserve existing user settings when updating an installed plugin.

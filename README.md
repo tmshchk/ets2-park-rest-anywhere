@@ -2,16 +2,140 @@
 
 [![Patreon — Support My Work](https://img.shields.io/badge/Patreon_%E2%80%94_Support_My_Work-FF424D?style=flat&logo=patreon&logoColor=white)](https://www.patreon.com/cw/ingword)
 
-**Euro Truck Simulator 2 · Windows x64 · v1.1.0**
+**[English](#english) · [Русский](#russian)**
 
-[English](README.en.md) | [Русский](README.ru.md)
+<a id="english"></a>
+## English
 
-Rest anywhere on the map after parking safely. / Отдыхайте в любом безопасном месте карты.
+Rest anywhere on the ETS2 map: park safely, switch off the engine, apply the parking brake and press **F9**. The game pauses while the rest menu is open.
 
-Default: **F9 · 18 hours driving · 6 hours rest**.
+**Free · Windows x64 · DirectX 11 · Single-player · ETS2 1.62.3.2 / 1.62.3.3**
 
-[Downloads / Скачать](https://github.com/tmshchk/ets2-park-rest-anywhere/releases/latest)
+### How it works
 
-Build from source: [English](BUILDING.md) | [Русский](BUILDING.ru.md)
+Choose **1–24 hours** of rest. The menu shows the remaining GPS travel time and distance. With an active job, it also shows the cargo, delivery deadline, estimated arrival after resting and time left before the deadline. You can rest without a job, too.
 
-All my mods and plugins are free forever. Optional support / Добровольная поддержка: [Patreon](https://www.patreon.com/cw/ingword).
+![English rest menu: duration, GPS route and recovery estimate](docs/images/rest-menu-en.png)
+
+Confirm with **Rest**. A short animated countdown plays, then game time advances and driver fatigue recovers. A full rest completely restores the driver; shorter breaks recover fatigue proportionally.
+
+![English animated rest countdown](docs/images/rest-countdown-en.png)
+
+*These examples show the menu without an active job. Delivery estimates use the current GPS route; they do not include future stops or World of Trucks real-time deadlines. Images restored from photos of the in-game interface.*
+
+### Download and install
+
+1. Close ETS2 and [download the Windows ZIP](https://github.com/tmshchk/ets2-park-rest-anywhere/releases/latest).
+2. Copy `park_rest_anywhere.dll` and `park_rest_anywhere.ini` into `Euro Truck Simulator 2/bin/win_x64/plugins/` (create the folder if needed).
+3. Keep fatigue simulation enabled. Park, switch off the engine, apply the parking brake and press **F9**.
+
+This is a DLL plugin installed manually. It does not need activation in Mod Manager. The UI follows the game language: Russian for Russian, English for all others.
+
+### Your driving and rest schedule
+
+The included INI now defaults to **16 hours of driving and 8 hours of rest**. Together, they make a 24-hour cycle: leave at 06:00, drive for 16 hours, rest for 8 and start again at roughly 06:00. Extra stops and other time skips can shift that schedule. This is a gameplay preference, not a model of real-world drivers’ hours regulations.
+
+Edit `park_rest_anywhere.ini` with any text editor to choose your own schedule or menu hotkey. Changes reload automatically.
+
+```ini
+[keys]
+rest = F9
+
+[schedule]
+driving_hours = 16
+rest_hours = 8
+
+[interface]
+rest_animation_seconds = 5
+```
+
+`rest_hours` is the sleep needed for full recovery; the menu still lets you choose a shorter or longer break. `rest_animation_seconds` is the real duration of the animation, not in-game hours. Hotkeys support combinations such as `CTRL+SHIFT+F9`. Updating the default INI does not automatically replace existing user settings.
+
+> **A bed in the cab should be usable.** ETS2 has roadside pull-offs where trucks are already parked, yet many are not designated sleeping zones. The plugin lets you use those safe parking spots for rest as well.
+
+[Build from source](BUILDING.md) · [Report an issue](https://github.com/tmshchk/ets2-park-rest-anywhere/issues) · [Third-party notices](THIRD-PARTY.txt)
+
+### ☕ Fuel the Development
+
+My truck runs on diesel, but I run on coffee.
+
+All my mods and plugins are free and always will be. If you enjoy my work, consider buying me a virtual coffee on Patreon.
+
+- $1 — A Little Thank You
+- $5 — Buy Me a Coffee
+- $10 — Coffee & Cookies
+
+[Support me on Patreon](https://www.patreon.com/cw/ingword)
+
+No paywalls. Just coffee, code, and trucks. 🚛
+
+[Back to language selection](#park--rest-anywhere)
+
+---
+
+<a id="russian"></a>
+## Русский
+
+Отдыхайте в любом месте карты ETS2: остановитесь в безопасном месте, заглушите двигатель, включите стояночный тормоз и нажмите **F9**. Пока меню отдыха открыто, игра стоит на паузе.
+
+**Бесплатно · Windows x64 · DirectX 11 · Одиночная игра · ETS2 1.62.3.2 / 1.62.3.3**
+
+### Как это работает
+
+Выберите **от 1 до 24 часов** отдыха. Меню показывает оставшиеся время и расстояние по навигатору. При активном заказе также видны груз, срок доставки, примерное прибытие после отдыха и запас времени до дедлайна. Без заказа отдых тоже доступен.
+
+![Русское меню отдыха: длительность, маршрут и восстановление водителя](docs/images/rest-menu-ru.png)
+
+Нажмите **«Отдохнуть»**. Пройдёт короткий анимированный отсчёт, затем игровое время перемотается, а усталость водителя уменьшится. Полный отдых полностью восстанавливает водителя; короткие перерывы восстанавливают силы пропорционально.
+
+![Анимированный отсчёт отдыха на русском языке](docs/images/rest-countdown-ru.png)
+
+*На примерах нет активного заказа. Расчёт доставки использует текущий маршрут GPS и не учитывает будущие остановки и реальные сроки заказов World of Trucks. Изображения восстановлены из фотографий игрового интерфейса.*
+
+### Скачать и установить
+
+1. Закройте ETS2 и [скачайте ZIP для Windows](https://github.com/tmshchk/ets2-park-rest-anywhere/releases/latest).
+2. Скопируйте `park_rest_anywhere.dll` и `park_rest_anywhere.ini` в `Euro Truck Simulator 2/bin/win_x64/plugins/`. При необходимости создайте папку `plugins`.
+3. Оставьте симуляцию усталости включённой. Остановитесь, заглушите двигатель, включите стояночный тормоз и нажмите **F9**.
+
+Это DLL-плагин с ручной установкой. Активировать его в менеджере модов не требуется. При русском языке игры интерфейс русский, при любом другом — английский.
+
+### Свой режим езды и отдыха
+
+В комплектном INI теперь установлены **16 часов езды и 8 часов отдыха**. Вместе они образуют суточный цикл: выехали в 06:00, ехали 16 часов, поспали 8 — и снова отправились в путь примерно в 06:00. Дополнительные остановки и другие перемотки времени могут сдвигать этот график. Это удобная игровая схема, а не воспроизведение реальных норм труда водителей.
+
+Чтобы выбрать свой режим или кнопку меню, откройте `park_rest_anywhere.ini` любым текстовым редактором. Изменения подхватываются автоматически.
+
+```ini
+[keys]
+rest = F9
+
+[schedule]
+driving_hours = 16
+rest_hours = 8
+
+[interface]
+rest_animation_seconds = 5
+```
+
+`rest_hours` — длительность сна для полного восстановления; в меню можно выбрать более короткий или длинный отдых. `rest_animation_seconds` — реальные секунды анимации, а не игровые часы. Можно задавать сочетания клавиш, например `CTRL+SHIFT+F9`. Новые настройки по умолчанию не заменяют автоматически пользовательский INI.
+
+> **Спальное место в кабине должно работать.** В ETS2 встречаются дорожные карманы, где уже стоят припаркованные грузовики, но многие из этих мест не считаются зонами сна. Плагин позволяет отдыхать и на таких безопасных стоянках.
+
+[Сборка из исходников](BUILDING.ru.md) · [Сообщить об ошибке](https://github.com/tmshchk/ets2-park-rest-anywhere/issues) · [Лицензии библиотек](THIRD-PARTY.txt)
+
+### ☕ Топливо для разработки
+
+Мой грузовик ездит на дизеле, а я — на кофе.
+
+Все мои моды и плагины бесплатны и всегда будут бесплатными. Если вам нравится моя работа, можете угостить меня виртуальным кофе на Patreon. Это исключительно добровольная финансовая поддержка автора.
+
+- $1 — Небольшое спасибо
+- $5 — Угостить кофе
+- $10 — Кофе с печеньками
+
+[Поддержать меня на Patreon](https://www.patreon.com/cw/ingword)
+
+Никакого платного доступа. Только кофе, код и грузовики. 🚛
+
+[К выбору языка](#park--rest-anywhere)
