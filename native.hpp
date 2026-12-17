@@ -4,7 +4,7 @@
 #include <vector>
 #include <string>
 
-// Independently derived from the two Steam Windows x64 executables.
+// Independently derived from the supported Steam Windows x64 executables.
 // Each exact executable hash selects a complete address profile.
 namespace native {
 struct Profile {
@@ -16,7 +16,9 @@ constexpr Profile profiles[]{
     {"1.62.3.3","055ec5343d53bd427de54b06eca74937f0d348dbb0c5d71862edddcf45e2db66",
         0x30aa900,0x3715040,0x4a6f50,0x3714ff0,0x3fc2f0,0x3714fb0,0x2db61e0,0x4af950},
     {"1.62.3.2","6690f7adee3eb1701c798dca812f180b6737b83b43f4d2e48722c42f64979812",
-        0x30aa8c0,0x3714fe0,0x4a6f10,0x3714f90,0x3fc2b0,0x3714f50,0x2db61e0,0x4af910}
+        0x30aa8c0,0x3714fe0,0x4a6f10,0x3714f90,0x3fc2b0,0x3714f50,0x2db61e0,0x4af910},
+    {"1.62.4.2","a94f930a4321ec4f1e984e4550b72667af50e8ae0a0cb9057c22dfa69755c485",
+        0x30acaa0,0x37171f8,0x4a7160,0x37171a8,0x3fc500,0x3717168,0x2db81e0,0x4afb60}
 };
 const Profile* profile=nullptr;
 const Profile* profile_for_hash(const char* hash){
