@@ -5,3 +5,5 @@
 [Документация на русском →](README.md#russian) · [English →](README.md#english)
 
 Описание, изображения, настройки и ссылки поддержки теперь собраны на главной странице проекта.
+
+Поддерживаются версии ETS2 1.62.4.2s, 1.62.3.3 и 1.62.3.2. [Скачать последний релиз для Windows x64](https://github.com/tmshchk/ets2-park-rest-anywhere/releases/latest)

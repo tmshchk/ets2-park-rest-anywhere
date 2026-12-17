@@ -9,7 +9,9 @@
 
 Rest anywhere on the ETS2 map: park safely, switch off the engine, apply the parking brake and press **F9**. The game pauses while the rest menu is open.
 
-**Free · Windows x64 · DirectX 11 · Single-player · ETS2 1.62.3.2 / 1.62.3.3**
+**Free · Windows x64 · DirectX 11 · Single-player · ETS2 1.62.4.2s / 1.62.3.3 / 1.62.3.2**
+
+[Download the latest release for Windows x64](https://github.com/tmshchk/ets2-park-rest-anywhere/releases/latest)
 
 ### How it works
 
@@ -78,7 +80,9 @@ No paywalls. Just coffee, code, and trucks. 🚛
 
 Отдыхайте в любом месте карты ETS2: остановитесь в безопасном месте, заглушите двигатель, включите стояночный тормоз и нажмите **F9**. Пока меню отдыха открыто, игра стоит на паузе.
 
-**Бесплатно · Windows x64 · DirectX 11 · Одиночная игра · ETS2 1.62.3.2 / 1.62.3.3**
+**Бесплатно · Windows x64 · DirectX 11 · Одиночная игра · ETS2 1.62.4.2s / 1.62.3.3 / 1.62.3.2**
+
+[Скачать последний релиз для Windows x64](https://github.com/tmshchk/ets2-park-rest-anywhere/releases/latest)
 
 ### Как это работает
 
