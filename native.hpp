@@ -8,17 +8,20 @@
 // Each exact executable hash selects a complete address profile.
 namespace native {
 struct Profile {
+    const char* game_id;
     const char* version;
     const char* sha256;
     uintptr_t economy_slot,session_slot,skip_rva,pause_owner_slot,pause_rva,world_slot,lang_object,remaining_rva;
 };
 constexpr Profile profiles[]{
-    {"1.62.3.3","055ec5343d53bd427de54b06eca74937f0d348dbb0c5d71862edddcf45e2db66",
+    {"eut2","1.62.3.3","055ec5343d53bd427de54b06eca74937f0d348dbb0c5d71862edddcf45e2db66",
         0x30aa900,0x3715040,0x4a6f50,0x3714ff0,0x3fc2f0,0x3714fb0,0x2db61e0,0x4af950},
-    {"1.62.3.2","6690f7adee3eb1701c798dca812f180b6737b83b43f4d2e48722c42f64979812",
+    {"eut2","1.62.3.2","6690f7adee3eb1701c798dca812f180b6737b83b43f4d2e48722c42f64979812",
         0x30aa8c0,0x3714fe0,0x4a6f10,0x3714f90,0x3fc2b0,0x3714f50,0x2db61e0,0x4af910},
-    {"1.62.4.2","a94f930a4321ec4f1e984e4550b72667af50e8ae0a0cb9057c22dfa69755c485",
-        0x30acaa0,0x37171f8,0x4a7160,0x37171a8,0x3fc500,0x3717168,0x2db81e0,0x4afb60}
+    {"eut2","1.62.4.2","a94f930a4321ec4f1e984e4550b72667af50e8ae0a0cb9057c22dfa69755c485",
+        0x30acaa0,0x37171f8,0x4a7160,0x37171a8,0x3fc500,0x3717168,0x2db81e0,0x4afb60},
+    {"ats","1.62.3.2","5b464cd13bfe4a1602de1bb9fdad8ef23f2b7a371ae48e9bfcb3634f326291c0",
+        0x30b3800,0x371df50,0x4a7e90,0x371df00,0x3fd1c0,0x371dec0,0x2dbef40,0x4b0890}
 };
 const Profile* profile=nullptr;
 const Profile* profile_for_hash(const char* hash){
@@ -110,7 +113,7 @@ bool validate_image(const Profile& candidate){
         &&read(image+candidate.pause_rva,actual_pause)&&actual_pause==pause
         &&read(image+candidate.remaining_rva,actual_remaining)&&actual_remaining==remaining;
 }
-bool verify_executable(){
+bool verify_executable(const char* game_id){
     image=reinterpret_cast<uintptr_t>(GetModuleHandleW(nullptr));verified=false;profile=nullptr;
     wchar_t path[32768];DWORD n=GetModuleFileNameW(nullptr,path,32768);
     if(!n||n>=32768)return false;
@@ -127,7 +130,7 @@ bool verify_executable(){
     if(hash)BCryptDestroyHash(hash);if(algorithm)BCryptCloseAlgorithmProvider(algorithm,0);CloseHandle(file);
     char text[65]{};for(unsigned i=0;i<32;++i)snprintf(text+i*2,3,"%02x",digest[i]);
     const Profile* candidate=ok?profile_for_hash(text):nullptr;
-    if(candidate&&validate_image(*candidate)){profile=candidate;verified=true;}
+    if(candidate&&!strcmp(candidate->game_id,game_id)&&validate_image(*candidate)){profile=candidate;verified=true;}
     return verified;
 }
 bool inspect(Context& c){

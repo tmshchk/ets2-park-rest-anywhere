@@ -1,18 +1,32 @@
-# v1.1.0
+## English
 
-**Added support for ETS2 1.62.3.2.** Support for 1.62.3.3 is retained.
+**New in v1.3.0 — American Truck Simulator support.** The same DLL detects the game and selects the matching Steam build automatically. A full rest cycle has been confirmed in-game in both ETS2 and ATS.
 
-Windows x64, DirectX 11, single-player.
+- American Truck Simulator **1.62.3.2** (Steam Build 27377655)
+- Euro Truck Simulator 2 **1.62.4.2s** (Steam Build 27379130), **1.62.3.3**, **1.62.3.2**
 
-- Automatically selects the correct native build profile.
-- Keeps exact executable checks for pause and rest operations.
-- Hotkeys and driving/rest settings remain configurable through the INI file.
-- The included INI now uses 16 hours of driving and 8 hours of rest (previously 18/6).
-- The project README now contains English/Russian sections and restored interface photos.
+**Windows x64 · DirectX 11 · Single-player**
 
-Validation: automated checks passed for both executable builds and both memory layouts. Rest was also confirmed working in-game on 1.62.3.3. The 1.62.3.2 profile has been checked through static analysis and automated tests; in-game feedback is welcome.
+[Full installation](https://github.com/tmshchk/ets2-park-rest-anywhere/releases/download/v1.3.0/Park-Rest-Anywhere-v1.3.0-win64.zip) · [DLL only](https://github.com/tmshchk/ets2-park-rest-anywhere/releases/download/v1.3.0/park_rest_anywhere.dll)
 
-**Добавлена поддержка ETS2 1.62.3.2.** Поддержка 1.62.3.3 сохранена.
+Close the game and extract `park_rest_anywhere.dll` and `park_rest_anywhere.ini` into the game’s `bin/win_x64/plugins/` folder. To update, replace only the DLL. Each game keeps its own settings.
+
+The plugin now checks the rest hotkey each frame as a fallback. It starts the overlay when driving telemetry becomes available. Automated checks passed on both current Steam executables listed above.
+
+## Русский
+
+**Новое в v1.3.0 — поддержка American Truck Simulator.** Одна DLL автоматически определяет игру и выбирает профиль для установленной сборки Steam. Полный цикл отдыха проверен в обеих играх.
+
+- American Truck Simulator **1.62.3.2** (Steam Build 27377655)
+- Euro Truck Simulator 2 **1.62.4.2s** (Steam Build 27379130), **1.62.3.3**, **1.62.3.2**
+
+**Windows x64 · DirectX 11 · Одиночная игра**
+
+[Полный архив](https://github.com/tmshchk/ets2-park-rest-anywhere/releases/download/v1.3.0/Park-Rest-Anywhere-v1.3.0-win64.zip) · [Только DLL](https://github.com/tmshchk/ets2-park-rest-anywhere/releases/download/v1.3.0/park_rest_anywhere.dll)
+
+Закройте игру и распакуйте `park_rest_anywhere.dll` и `park_rest_anywhere.ini` в папку `bin/win_x64/plugins/` нужной игры. Для обновления замените только DLL. У каждой игры свои настройки.
+
+Плагин дополнительно проверяет нажатие F9 или назначенной вами клавиши в каждом кадре. Меню инициализируется после получения телеметрии грузовика. Автотесты прошли на обеих указанных сборках Steam.
 
 ## ☕ Support My Work
 

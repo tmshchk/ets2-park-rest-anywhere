@@ -1,4 +1,4 @@
-# Building Park & Rest Anywhere 1.1.0
+# Building Park & Rest Anywhere 1.3.0
 
 ## Requirements
 
@@ -27,14 +27,14 @@ The build produces dist/park_rest_anywhere.dll and a default INI. Tests use a hi
 The ordinary test run explicitly skips the checks that require game executables. To enable them, provide your own exact Steam Windows builds:
 
 ```powershell
-./test.ps1 -Exe16233 'fixtures/1.62.3.3/eurotrucks2.exe' -Exe16232 'fixtures/1.62.3.2/eurotrucks2.exe'
+./test.ps1 -EtsExe 'fixtures/1.62.4.2/eurotrucks2.exe' -AtsExe 'fixtures/1.62.3.2/amtrucks.exe'
 ```
 
-Both files are mapped as non-executable images to check the native address profiles. They are never executed. Game executables are not included in this repository and must not be committed. These checks do not replace an in-game rest test.
+The tests check each executable’s SHA-256 and map its image without executing it to validate the selected profile. Game executables are not included in this repository and must not be committed.
 
 ## CMake alternative
 
-CMakeLists.txt uses the same bundled SDK directory. Use a Windows x64 toolchain and configure CMAKE_C_COMPILER / CMAKE_CXX_COMPILER as needed. SCS_SDK_INCLUDE can override the bundled headers. The PowerShell workflow is the verified build path; the CMake configuration has not been separately tested in this package.
+CMakeLists.txt uses the same bundled SDK directory. Use a Windows x64 toolchain and configure CMAKE_C_COMPILER / CMAKE_CXX_COMPILER as needed. SCS_SDK_INCLUDE can override the bundled headers. The PowerShell workflow is the verified build path.
 
 ## Source map
 

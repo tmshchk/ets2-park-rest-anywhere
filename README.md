@@ -1,4 +1,4 @@
-# ETS2 Park & Rest Anywhere
+# Park & Rest Anywhere — ETS2 & ATS
 
 [![Patreon — Support My Work](https://img.shields.io/badge/Patreon_%E2%80%94_Support_My_Work-FF424D?style=flat&logo=patreon&logoColor=white)](https://www.patreon.com/cw/ingword)
 
@@ -7,9 +7,16 @@
 <a id="english"></a>
 ## English
 
-Rest anywhere on the ETS2 map: park safely, switch off the engine, apply the parking brake and press **F9**. The game pauses while the rest menu is open.
+Rest anywhere on the ETS2 or ATS map: park safely, switch off the engine, apply the parking brake and press **F9**. The game pauses while the rest menu is open.
 
-**Free · Windows x64 · DirectX 11 · Single-player · ETS2 1.62.4.2s / 1.62.3.3 / 1.62.3.2**
+**New in v1.3.0 — American Truck Simulator support.** The same DLL detects the game and selects the matching Steam build automatically. A full rest cycle has been confirmed in-game in both ETS2 and ATS.
+
+- American Truck Simulator **1.62.3.2** (Steam Build 27377655)
+- Euro Truck Simulator 2 **1.62.4.2s** (Steam Build 27379130), **1.62.3.3**, **1.62.3.2**
+
+**Windows x64 · DirectX 11 · Single-player**
+
+[Full installation](https://github.com/tmshchk/ets2-park-rest-anywhere/releases/download/v1.3.0/Park-Rest-Anywhere-v1.3.0-win64.zip) · [DLL only](https://github.com/tmshchk/ets2-park-rest-anywhere/releases/download/v1.3.0/park_rest_anywhere.dll)
 
 [Download the latest release for Windows x64](https://github.com/tmshchk/ets2-park-rest-anywhere/releases/latest)
 
@@ -27,8 +34,8 @@ Confirm with **Rest**. A short animated countdown plays, then game time advances
 
 ### Download and install
 
-1. Close ETS2 and [download the Windows ZIP](https://github.com/tmshchk/ets2-park-rest-anywhere/releases/latest).
-2. Copy `park_rest_anywhere.dll` and `park_rest_anywhere.ini` into `Euro Truck Simulator 2/bin/win_x64/plugins/` (create the folder if needed).
+1. Close the game. For a fresh install, download the [ZIP](https://github.com/tmshchk/ets2-park-rest-anywhere/releases/download/v1.3.0/Park-Rest-Anywhere-v1.3.0-win64.zip). To update, replace only the [DLL](https://github.com/tmshchk/ets2-park-rest-anywhere/releases/download/v1.3.0/park_rest_anywhere.dll) and keep your INI.
+2. For a fresh install, copy `park_rest_anywhere.dll` and `park_rest_anywhere.ini` into `<game>/bin/win_x64/plugins/` (create the folder if needed).
 3. Keep fatigue simulation enabled. Park, switch off the engine, apply the parking brake and press **F9**.
 
 This is a DLL plugin installed manually. It does not need activation in Mod Manager. The UI follows the game language: Russian for Russian, English for all others.
@@ -53,7 +60,7 @@ rest_animation_seconds = 5
 
 `rest_hours` is the sleep needed for full recovery; the menu still lets you choose a shorter or longer break. `rest_animation_seconds` is the real duration of the animation, not in-game hours. Hotkeys support combinations such as `CTRL+SHIFT+F9`. Updating the default INI does not automatically replace existing user settings.
 
-> **A bed in the cab should be usable.** ETS2 has roadside pull-offs where trucks are already parked, yet many are not designated sleeping zones. The plugin lets you use those safe parking spots for rest as well.
+> **A bed in the cab should be usable.** Both games have roadside pull-offs where trucks are already parked, yet many are not designated sleeping zones. The plugin lets you use those safe parking spots for rest as well.
 
 [Build from source](BUILDING.md) · [Report an issue](https://github.com/tmshchk/ets2-park-rest-anywhere/issues) · [Third-party notices](THIRD-PARTY.txt)
 
@@ -78,9 +85,16 @@ No paywalls. Just coffee, code, and trucks. 🚛
 <a id="russian"></a>
 ## Русский
 
-Отдыхайте в любом месте карты ETS2: остановитесь в безопасном месте, заглушите двигатель, включите стояночный тормоз и нажмите **F9**. Пока меню отдыха открыто, игра стоит на паузе.
+Отдыхайте в любом месте карты ETS2 или ATS: остановитесь в безопасном месте, заглушите двигатель, включите стояночный тормоз и нажмите **F9**. Пока меню отдыха открыто, игра стоит на паузе.
 
-**Бесплатно · Windows x64 · DirectX 11 · Одиночная игра · ETS2 1.62.4.2s / 1.62.3.3 / 1.62.3.2**
+**Новое в v1.3.0 — поддержка American Truck Simulator.** Одна DLL автоматически определяет игру и выбирает профиль для установленной сборки Steam. Полный цикл отдыха проверен в обеих играх.
+
+- American Truck Simulator **1.62.3.2** (Steam Build 27377655)
+- Euro Truck Simulator 2 **1.62.4.2s** (Steam Build 27379130), **1.62.3.3**, **1.62.3.2**
+
+**Windows x64 · DirectX 11 · Одиночная игра**
+
+[Полный архив](https://github.com/tmshchk/ets2-park-rest-anywhere/releases/download/v1.3.0/Park-Rest-Anywhere-v1.3.0-win64.zip) · [Только DLL](https://github.com/tmshchk/ets2-park-rest-anywhere/releases/download/v1.3.0/park_rest_anywhere.dll)
 
 [Скачать последний релиз для Windows x64](https://github.com/tmshchk/ets2-park-rest-anywhere/releases/latest)
 
@@ -98,8 +112,8 @@ No paywalls. Just coffee, code, and trucks. 🚛
 
 ### Скачать и установить
 
-1. Закройте ETS2 и [скачайте ZIP для Windows](https://github.com/tmshchk/ets2-park-rest-anywhere/releases/latest).
-2. Скопируйте `park_rest_anywhere.dll` и `park_rest_anywhere.ini` в `Euro Truck Simulator 2/bin/win_x64/plugins/`. При необходимости создайте папку `plugins`.
+1. Закройте игру. Для первой установки скачайте [ZIP](https://github.com/tmshchk/ets2-park-rest-anywhere/releases/download/v1.3.0/Park-Rest-Anywhere-v1.3.0-win64.zip). При обновлении замените только [DLL](https://github.com/tmshchk/ets2-park-rest-anywhere/releases/download/v1.3.0/park_rest_anywhere.dll) и сохраните свой INI.
+2. При первой установке скопируйте `park_rest_anywhere.dll` и `park_rest_anywhere.ini` в `<game>/bin/win_x64/plugins/`. При необходимости создайте папку `plugins`.
 3. Оставьте симуляцию усталости включённой. Остановитесь, заглушите двигатель, включите стояночный тормоз и нажмите **F9**.
 
 Это DLL-плагин с ручной установкой. Активировать его в менеджере модов не требуется. При русском языке игры интерфейс русский, при любом другом — английский.
@@ -124,7 +138,7 @@ rest_animation_seconds = 5
 
 `rest_hours` — длительность сна для полного восстановления; в меню можно выбрать более короткий или длинный отдых. `rest_animation_seconds` — реальные секунды анимации, а не игровые часы. Можно задавать сочетания клавиш, например `CTRL+SHIFT+F9`. Новые настройки по умолчанию не заменяют автоматически пользовательский INI.
 
-> **Спальное место в кабине должно работать.** В ETS2 встречаются дорожные карманы, где уже стоят припаркованные грузовики, но многие из этих мест не считаются зонами сна. Плагин позволяет отдыхать и на таких безопасных стоянках.
+> **Спальное место в кабине должно работать.** В обеих играх встречаются дорожные карманы, где уже стоят припаркованные грузовики, но многие из этих мест не считаются зонами сна. Плагин позволяет отдыхать и на таких безопасных стоянках.
 
 [Сборка из исходников](BUILDING.ru.md) · [Сообщить об ошибке](https://github.com/tmshchk/ets2-park-rest-anywhere/issues) · [Лицензии библиотек](THIRD-PARTY.txt)
 

@@ -20,14 +20,15 @@ void check_executable_image(const char* path,const native::Profile& expected){
     UnmapViewOfFile(base);CloseHandle(mapping);CloseHandle(file);native::image=0;
 }
 int main(int argc,char** argv){
-    assert(argc==1||argc==3);
+    assert((argc-1)%3==0);
     assert(!native::profile_for_hash(nullptr));assert(!native::profile_for_hash("unknown"));
     for(const auto& candidate:native::profiles)assert(native::profile_for_hash(candidate.sha256)==&candidate);
-    if(argc==3){
-        check_executable_image(argv[1],native::profiles[0]);
-        check_executable_image(argv[2],native::profiles[1]);
-        puts("PASS: both real EXE images match their profiles and reject the other build's addresses");
-    }else puts("SKIP: real EXE image checks (pass both supported executables to enable)");
+    for(int i=1;i<argc;i+=3){
+        const auto* expected=native::profile_for_hash(argv[i+2]);
+        assert(expected && !strcmp(expected->game_id,argv[i]));
+        check_executable_image(argv[i+1],*expected);
+        printf("PASS: %s %s hash and native signatures match\n",expected->game_id,expected->version);
+    }
     wchar_t full[32768];assert(GetFullPathNameW(L"selftest-settings.ini",32768,full,nullptr));ini=full;
     FILE* f=_wfopen(ini.c_str(),L"wb");assert(f);
     fputs("[keys]\nrest=CTRL+ALT+F12\n[schedule]\nrest_hours=6.5\ndriving_hours=20\n",f);fclose(f);
@@ -44,15 +45,21 @@ int main(int argc,char** argv){
     DeleteFileW(ini.c_str());
     assert(scs_telemetry_init(0,nullptr)==SCS_RESULT_unsupported);
     assert(scs_telemetry_init(SCS_TELEMETRY_VERSION_1_01,nullptr)==SCS_RESULT_generic_error);
-    scs_telemetry_init_params_v100_t parameters{};parameters.common.game_id="eut2";
+    scs_telemetry_init_params_v100_t parameters{};parameters.common.game_id="unknown";
+    assert(scs_telemetry_init(SCS_TELEMETRY_VERSION_1_01,&parameters)==SCS_RESULT_unsupported);
+    parameters.common.game_id="ats";
     parameters.register_for_channel=register_channel;parameters.register_for_event=register_event;
     parameters.unregister_from_channel=unregister_channel;parameters.unregister_from_event=unregister_event;
+    assert(scs_telemetry_init(SCS_TELEMETRY_VERSION_1_01,&parameters)==SCS_RESULT_ok);
+    assert(registered_channels==7&&registered_events==5);scs_telemetry_shutdown();
+    parameters.common.game_id="eut2";
+    registered_channels=registered_events=removed_channels=removed_events=0;
     assert(scs_telemetry_init(SCS_TELEMETRY_VERSION_1_01,&parameters)==SCS_RESULT_ok);
     assert(registered_channels==7&&registered_events==5);scs_telemetry_shutdown();
     registered_channels=registered_events=removed_channels=removed_events=0;fail_channel=2;
     assert(scs_telemetry_init(SCS_TELEMETRY_VERSION_1_01,&parameters)==SCS_RESULT_generic_error);
     assert(registered_channels==2&&removed_channels==2&&registered_events==0);
-    assert(!native::verify_executable()); // This test executable is not ETS2.
+    assert(!native::verify_executable("eut2"));
     scs_value_t v{};v.value_float.value=-0.1f;channel("truck.speed",0,&v,nullptr);
     assert(state.valid[0]&&state.speed==-0.1f);channel("truck.speed",0,nullptr,nullptr);assert(!state.valid[0]);
     state.running=true;scs_telemetry_configuration_t configuration{};configuration.id="job";
@@ -83,12 +90,28 @@ int main(int argc,char** argv){
     ui::click(400,330);assert(ui::choice==1440);ui::click(50,390);assert(ui::choice==60);
     ui::click(700,330);assert(ui::choice==360);
     ui::click(600,630);assert(ui::commands.exchange(0)&ui::Confirm);
+    overlay_started=true; // Simulate an already open overlay while paused.
     view={};view.screen=ui::Screen::menu;state={};std::fill(std::begin(state.valid),std::end(state.valid),true);
     state.brake=true;state.stopped=GetTickCount64()-5000;cfg.native_enabled=true;
     ui::commands=ui::Confirm;event(SCS_TELEMETRY_EVENT_frame_end,nullptr,nullptr);
     assert(!sequence.waiting&&view.screen==ui::Screen::menu&&!pending.active); // Refuse a rest without a verified pause backend.
     ui::commands=ui::Cancel;event(SCS_TELEMETRY_EVENT_frame_end,nullptr,nullptr);
     assert(!sequence.waiting&&view.screen==ui::Screen::hidden&&!pending.active);cfg.native_enabled=false;
+    // Simulate a registered hook that has stopped delivering key events.
+    cfg.rest={};cfg.rest.vk=VK_F9;
+    ui::hook_ready=true;
+    event(SCS_TELEMETRY_EVENT_frame_end,nullptr,nullptr);
+    test_key=VK_F9;
+    event(SCS_TELEMETRY_EVENT_frame_end,nullptr,nullptr);
+    assert(view.screen==ui::Screen::menu);
+    event(SCS_TELEMETRY_EVENT_frame_end,nullptr,nullptr);
+    assert(view.screen==ui::Screen::menu);
+    test_key=0;
+    event(SCS_TELEMETRY_EVENT_frame_end,nullptr,nullptr);
+    ui::commands=ui::Toggle;
+    event(SCS_TELEMETRY_EVENT_frame_end,nullptr,nullptr);
+    assert(view.screen==ui::Screen::hidden);
+    ui::hook_ready=false;
     assert(ui::start());assert(ui::window.load()!=nullptr);
     assert(GetWindowLongPtrW(ui::window,GWL_EXSTYLE)&WS_EX_NOACTIVATE);
     assert(!IsWindowVisible(ui::window));

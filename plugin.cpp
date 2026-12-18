@@ -34,6 +34,7 @@ struct State {
 } state;
 planning::Delivery job;
 ui::Model view;
+bool overlay_started=false;
 struct Sequence {bool waiting=false,active=false;unsigned minutes=0,started_time=0;uintptr_t economy=0;ULONGLONG requested=0,started=0,elapsed_ms=0,last_tick=0;} sequence;
 ULONGLONG last_language_check=0;
 std::string last_language;
@@ -103,7 +104,12 @@ void load_config(){
     remember_ini_stamp();
     log("INI loaded: rest=%u min, driving=%u min; enabled=%d verified_EXE=%d",cfg.rest_minutes,cfg.driving_minutes,cfg.native_enabled,native::verified);
 }
+#ifdef PARK_REST_ANYWHERE_TEST
+int test_key=0;
+bool down(int vk){return vk==test_key;}
+#else
 bool down(int vk){return (GetAsyncKeyState(vk)&0x8000)!=0;}
+#endif
 bool edge(Key& k,bool focused){
     bool pressed=k.vk&&down(k.vk)&&down(VK_CONTROL)==k.ctrl&&down(VK_SHIFT)==k.shift&&down(VK_MENU)==k.alt;
     bool result=focused&&pressed&&!k.held;k.held=pressed;return result;
@@ -195,6 +201,15 @@ SCSAPI_VOID event(const scs_event_t id,const void* info,const scs_context_t){
         }return;
     }
     if(id!=SCS_TELEMETRY_EVENT_frame_end)return;
+    if(!overlay_started){
+        if(!state.running || !state.valid[0] || !state.valid[3])return;
+        overlay_started=true;
+#ifndef PARK_REST_ANYWHERE_TEST
+        if(!ui::start())log("Overlay initialization failed");
+        log("Keyboard event capture=%d",ui::hook_ready.load());
+        log("DX11 renderer hooks=%d",gfx::start());
+#endif
+    }
     auto now=GetTickCount64();
     if(now-last_language_check>=1000){
         last_language_check=now;auto language=native::language();
@@ -207,9 +222,16 @@ SCSAPI_VOID event(const scs_event_t id,const void* info,const scs_context_t){
     }
     auto_reload(now);
     DWORD pid=0;GetWindowThreadProcessId(GetForegroundWindow(),&pid);bool focused=pid==GetCurrentProcessId();
+#ifdef PARK_REST_ANYWHERE_TEST
+    focused=test_key!=0;
+#endif
     unsigned actions=ui::commands.exchange(0);
     bool reload=edge(cfg.reload,focused),shot=edge(cfg.snapshot,focused);
-    bool rest=ui::hook_ready?bool(actions&ui::Toggle):edge(cfg.rest,focused)||bool(actions&ui::Toggle);
+    // Windows can silently remove a timed-out low-level keyboard hook.
+    // A swallowed key does not update GetAsyncKeyState, so keep both paths live.
+    const bool polled_rest=edge(cfg.rest,focused);
+    const bool rest=polled_rest || (actions&ui::Toggle);
+    if(rest)log("Rest hotkey vk=%d source=%s",cfg.rest.vk,(actions&ui::Toggle)?"hook":"poll");
     if(reload&&!sequence.active&&!sequence.waiting&&!pending.active)load_config();if(shot)snapshot("MANUAL");
     bool valid=std::all_of(std::begin(state.valid),std::end(state.valid),[](bool v){return v;});
     bool physical=valid&&std::isfinite(state.speed)&&std::abs(state.speed)*3.6<=cfg.max_kmh
@@ -319,8 +341,8 @@ SCSAPI_RESULT scs_telemetry_init(const scs_u32_t version,const scs_telemetry_ini
     if(version!=SCS_TELEMETRY_VERSION_1_00&&version!=SCS_TELEMETRY_VERSION_1_01)return SCS_RESULT_unsupported;
     if(!params)return SCS_RESULT_generic_error;
     auto p=static_cast<const scs_telemetry_init_params_v100_t*>(params);
-    if(!p->common.game_id||strcmp(p->common.game_id,"eut2"))return SCS_RESULT_unsupported;
-    game_log=p->common.log;state={};job={};sequence={};view={};last_language_check=0;last_language.clear();
+    if(!p->common.game_id||(strcmp(p->common.game_id,"ats")&&strcmp(p->common.game_id,"eut2")))return SCS_RESULT_unsupported;
+    overlay_started=false;game_log=p->common.log;state={};job={};sequence={};view={};last_language_check=0;last_language.clear();
     HMODULE module=nullptr;
     if(!GetModuleHandleExW(GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS|GET_MODULE_HANDLE_EX_FLAG_UNCHANGED_REFCOUNT,
         reinterpret_cast<LPCWSTR>(&scs_telemetry_init),&module))return SCS_RESULT_generic_error;
@@ -328,8 +350,8 @@ SCSAPI_RESULT scs_telemetry_init(const scs_u32_t version,const scs_telemetry_ini
     if(!len||len>=32768)return SCS_RESULT_generic_error;
     std::wstring root(path);root.resize(root.find_last_of(L"\\/")+1);ini=root+L"park_rest_anywhere.ini";
     logfile=_wfopen((root+L"park_rest_anywhere.log").c_str(),L"a");
-    native::verify_executable();pending={};ini_stamp_valid=false;last_ini_check=0;
-    log("Park & Rest Anywhere 1.1.0 DX11; API=%u game_data_version=%u native_EXE_verified=%d",version,p->common.game_version,native::verified);log("Native build profile: %s",native::supported_version());load_config();last_renderer_stage=-1;local_clock_offset=0;
+    native::verify_executable(p->common.game_id);pending={};ini_stamp_valid=false;last_ini_check=0;
+    log("Park & Rest Anywhere 1.3.0 DX11; API=%u game_data_version=%u native_EXE_verified=%d",version,p->common.game_version,native::verified);log("Native build profile: %s %s",p->common.game_id,native::supported_version());load_config();last_renderer_stage=-1;local_clock_offset=0;
     struct Channel {const char* name;scs_value_type_t type;};
     Channel channels[]={{"truck.speed",SCS_VALUE_TYPE_float},{"truck.engine.enabled",SCS_VALUE_TYPE_bool},
         {"truck.brake.parking",SCS_VALUE_TYPE_bool},{"game.time",SCS_VALUE_TYPE_u32},{"rest.stop",SCS_VALUE_TYPE_s32}};
@@ -344,11 +366,7 @@ SCSAPI_RESULT scs_telemetry_init(const scs_u32_t version,const scs_telemetry_ini
     for(auto e:events){if(p->register_for_event(e,event,nullptr)!=SCS_RESULT_ok)goto failed;++evdone;}
     if(p->register_for_channel("truck.navigation.time",SCS_U32_NIL,SCS_VALUE_TYPE_float,SCS_TELEMETRY_CHANNEL_FLAG_no_value,channel,reinterpret_cast<void*>(5))!=SCS_RESULT_ok)log("Navigation ETA is unavailable");
     if(p->register_for_channel("truck.navigation.distance",SCS_U32_NIL,SCS_VALUE_TYPE_float,SCS_TELEMETRY_CHANNEL_FLAG_no_value,channel,reinterpret_cast<void*>(6))!=SCS_RESULT_ok)log("Navigation distance is unavailable");
-#ifndef PARK_REST_ANYWHERE_TEST
-    if(!ui::start())log("Overlay initialization failed");
-    log("Keyboard event capture=%d",ui::hook_ready.load());
-    log("DX11 renderer hooks=%d",gfx::start());
-#endif
+
     return SCS_RESULT_ok;
 failed:
     log("Required telemetry registration failed; plugin disabled");
