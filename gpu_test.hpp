@@ -1,6 +1,27 @@
 #pragma once
+
+namespace chain_test {
+unsigned calls=0,calls1=0;
+bool cycle=false;
+const DXGI_PRESENT_PARAMETERS* expected=nullptr;
+HRESULT STDMETHODCALLTYPE prior(IDXGISwapChain* chain,UINT sync,UINT flags){
+    ++calls;
+    if(cycle)return chain->Present(sync,flags);
+    assert(sync==1&&flags==DXGI_PRESENT_TEST);
+    return S_FALSE;
+}
+HRESULT STDMETHODCALLTYPE prior1(IDXGISwapChain1* chain,UINT sync,UINT flags,const DXGI_PRESENT_PARAMETERS* params){
+    ++calls1;assert(params==expected);
+    return chain->Present(sync,flags);
+}
+HRESULT STDMETHODCALLTYPE later(IDXGISwapChain* chain,UINT sync,UINT flags){
+    return gfx::present(chain,sync,flags);
+}
+}
 void test_gpu(){
     gfx::Probe probe;assert(probe.create());assert(!IsWindowVisible(probe.hwnd));
+    auto base=(uintptr_t)GetModuleHandleW(L"dxgi.dll");auto vt=*reinterpret_cast<uintptr_t**>(probe.chain);
+    printf("DXGI RVA table=%llx neighbors=%llx %llx %llx %llx\n",(uintptr_t)vt-base,vt[7]-base,vt[9]-base,vt[21]-base,vt[23]-base);
     ui::Model m;m.screen=ui::Screen::menu;m.game=probe.hwnd;m.now=42000;m.baseline=360;
     m.job.active=m.job.deadline_valid=m.job.route_valid=true;m.job.deadline=42720;m.job.route_seconds=9000;
     m.job.cargo=L"Industrial equipment";m.job.source=L"Hamburg";m.job.destination=L"Berlin";ui::publish(m);ui::select(360);
@@ -42,6 +63,40 @@ void test_gpu(){
     probe.context->OMSetRenderTargets(0,nullptr,nullptr);gfx::release(restored.p);gfx::release(target.p);gfx::release(backbuffer.p);
     assert(SUCCEEDED(probe.chain->ResizeBuffers(0,1024,768,DXGI_FORMAT_UNKNOWN,0)));
     gfx::draw(probe.chain,true);assert(gfx::frames==frames+2);
-    assert(gfx::start());assert(gfx::installed);probe.chain->Present(0,DXGI_PRESENT_TEST);gfx::stop();ui::publish({});
-    puts("PASS: real DX11 WARP rendering/readback, state restoration, ResizeBuffers, Present hook, hidden windows only");
+    if(GetEnvironmentVariableW(L"PRA_TEST_PLAIN",nullptr,0)){
+        assert(gfx::start());
+        assert(SUCCEEDED(probe.chain->Present(0,DXGI_PRESENT_TEST)));
+        assert((gfx::seen.load()&1)&&gfx::enabled);
+        gfx::stop();ui::publish({});
+        puts("PASS: standalone WARP Present forwarding to DXGI and shutdown");
+        return;
+    }
+    using namespace chain_test;
+    gfx::Ptr<IDXGISwapChain1> sc;
+    assert(SUCCEEDED(probe.chain->QueryInterface(__uuidof(IDXGISwapChain1),reinterpret_cast<void**>(sc.out()))));
+    auto table=*reinterpret_cast<void***>(probe.chain);
+    auto table1=*reinterpret_cast<void***>(sc.p);
+    void* resize=table[13];
+    std::atomic<gfx::Present> saved{};
+    std::atomic<gfx::Present1> before1{};
+    FILE* trace=fopen("chain.log","w");assert(trace);gfx::set_trace(trace);
+    assert(gfx::install(table+8,&prior,saved,"test prior"));
+    assert(gfx::install(table1+22,&prior1,before1,"test prior1"));
+    assert(gfx::start()&&gfx::start()&&gfx::installed);
+    assert(probe.chain->Present(1,DXGI_PRESENT_TEST)==S_FALSE&&calls==1);
+    DXGI_PRESENT_PARAMETERS params{};expected=&params;
+    assert(sc->Present1(1,DXGI_PRESENT_TEST,&params)==S_FALSE&&calls1==1&&calls==2);
+    assert(gfx::frames==frames+2&&table[13]==resize);
+    cycle=true;
+    assert(probe.chain->Present(1,DXGI_PRESENT_TEST)==DXGI_ERROR_INVALID_CALL);
+    assert(!gfx::enabled&&gfx::stage==97&&!gfx::start());cycle=false;
+    gfx::stop();fclose(trace);
+    assert(gfx::start());
+    DWORD old,tmp;assert(VirtualProtect(table+8,sizeof(void*),PAGE_READWRITE,&old));
+    InterlockedExchangePointer(table+8,(void*)&later);
+    assert(VirtualProtect(table+8,sizeof(void*),old,&tmp));
+    gfx::stop();
+    assert(table[8]==(void*)&later&&probe.chain->Present(1,DXGI_PRESENT_TEST)==S_FALSE&&calls==4);
+    ui::publish({});
+    puts("PASS: WARP readback, state, ResizeBuffers, prior Present/Present1, recursion, restart, later hook after shutdown");
 }

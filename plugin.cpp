@@ -207,6 +207,7 @@ SCSAPI_VOID event(const scs_event_t id,const void* info,const scs_context_t){
 #ifndef PARK_REST_ANYWHERE_TEST
         if(!ui::start())log("Overlay initialization failed");
         log("Keyboard event capture=%d",ui::hook_ready.load());
+        gfx::set_trace(logfile);
         log("DX11 renderer hooks=%d",gfx::start());
 #endif
     }
@@ -266,6 +267,14 @@ SCSAPI_VOID event(const scs_event_t id,const void* info,const scs_context_t){
     }
     if(now-state.sample>=cfg.sample_ms){state.sample=now;snapshot("SAMPLE");
         int renderer_stage=gfx::stage.load();if(renderer_stage!=last_renderer_stage){last_renderer_stage=renderer_stage;log("DX11 renderer stage=%d hr=0x%08lx frames=%u",renderer_stage,gfx::last_error.load(),gfx::frames.load());}}
+#ifndef PARK_REST_ANYWHERE_TEST
+    if(!gfx::enabled){
+        if(view.screen!=ui::Screen::hidden){
+            view.screen=ui::Screen::hidden;sequence={};native::release_pause();ui::publish(view);
+        }
+        return;
+    }
+#endif
     if(rest&&!pending.active&&!sequence.active&&!sequence.waiting){
         snapshot("REST REQUEST");
         focus_diagnostic("menu_toggle");
@@ -351,7 +360,7 @@ SCSAPI_RESULT scs_telemetry_init(const scs_u32_t version,const scs_telemetry_ini
     std::wstring root(path);root.resize(root.find_last_of(L"\\/")+1);ini=root+L"park_rest_anywhere.ini";
     logfile=_wfopen((root+L"park_rest_anywhere.log").c_str(),L"a");
     native::verify_executable(p->common.game_id);pending={};ini_stamp_valid=false;last_ini_check=0;
-    log("Park & Rest Anywhere 1.3.0 DX11; API=%u game_data_version=%u native_EXE_verified=%d",version,p->common.game_version,native::verified);log("Native build profile: %s %s",p->common.game_id,native::supported_version());load_config();last_renderer_stage=-1;local_clock_offset=0;
+    log("Park & Rest Anywhere 1.3.1-test2 DX11; API=%u game_data_version=%u native_EXE_verified=%d",version,p->common.game_version,native::verified);log("Native build profile: %s %s",p->common.game_id,native::supported_version());load_config();last_renderer_stage=-1;local_clock_offset=0;
     struct Channel {const char* name;scs_value_type_t type;};
     Channel channels[]={{"truck.speed",SCS_VALUE_TYPE_float},{"truck.engine.enabled",SCS_VALUE_TYPE_bool},
         {"truck.brake.parking",SCS_VALUE_TYPE_bool},{"game.time",SCS_VALUE_TYPE_u32},{"rest.stop",SCS_VALUE_TYPE_s32}};

@@ -1,4 +1,6 @@
-# Сборка Park & Rest Anywhere 1.3.0
+# Сборка Park & Rest Anywhere 1.3.1
+
+MinHook оставлен в vendor для справки. Версия 1.3.1 собирается без него.
 
 Нужны Windows x64, PowerShell и Clang с целевой платформой x86_64-w64-windows-gnu: заголовками и библиотеками MinGW-w64, стандартной библиотекой C++ и DirectX. Обычного LLVM или clang-cl без MinGW-w64 для этих скриптов недостаточно. Проверенная среда — Clang 20.1.3 с MinGW-w64.
 

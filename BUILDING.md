@@ -1,4 +1,6 @@
-# Building Park & Rest Anywhere 1.3.0
+# Building Park & Rest Anywhere 1.3.1
+
+MinHook remains in vendor for reference only. Version 1.3.1 does not link it.
 
 ## Requirements
 

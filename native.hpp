@@ -113,10 +113,7 @@ bool validate_image(const Profile& candidate){
         &&read(image+candidate.pause_rva,actual_pause)&&actual_pause==pause
         &&read(image+candidate.remaining_rva,actual_remaining)&&actual_remaining==remaining;
 }
-bool verify_executable(const char* game_id){
-    image=reinterpret_cast<uintptr_t>(GetModuleHandleW(nullptr));verified=false;profile=nullptr;
-    wchar_t path[32768];DWORD n=GetModuleFileNameW(nullptr,path,32768);
-    if(!n||n>=32768)return false;
+bool file_digest(const wchar_t* path,char (&text)[65]){
     HANDLE file=CreateFileW(path,GENERIC_READ,FILE_SHARE_READ|FILE_SHARE_WRITE|FILE_SHARE_DELETE,nullptr,OPEN_EXISTING,0,nullptr);
     if(file==INVALID_HANDLE_VALUE)return false;
     BCRYPT_ALG_HANDLE algorithm=nullptr;BCRYPT_HASH_HANDLE hash=nullptr;
@@ -128,7 +125,15 @@ bool verify_executable(const char* game_id){
         if(!bytes)break;ok=BCryptHashData(hash,buffer.data(),bytes,0)>=0;}
     if(ok)ok=BCryptFinishHash(hash,digest.data(),DWORD(digest.size()),0)>=0;
     if(hash)BCryptDestroyHash(hash);if(algorithm)BCryptCloseAlgorithmProvider(algorithm,0);CloseHandle(file);
-    char text[65]{};for(unsigned i=0;i<32;++i)snprintf(text+i*2,3,"%02x",digest[i]);
+    for(unsigned i=0;i<32;++i)snprintf(text+i*2,3,"%02x",digest[i]);
+    return ok;
+}
+bool verify_executable(const char* game_id){
+    image=reinterpret_cast<uintptr_t>(GetModuleHandleW(nullptr));verified=false;profile=nullptr;
+    wchar_t path[32768];DWORD n=GetModuleFileNameW(nullptr,path,32768);
+    if(!n||n>=32768)return false;
+    char text[65]{};
+    bool ok=file_digest(path,text);
     const Profile* candidate=ok?profile_for_hash(text):nullptr;
     if(candidate&&!strcmp(candidate->game_id,game_id)&&validate_image(*candidate)){profile=candidate;verified=true;}
     return verified;
